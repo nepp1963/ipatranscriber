@@ -212,17 +212,11 @@ Create production-quality code with excellent UI/UX and fully responsive layout.
 
 Prioritize pronunciation accuracy for ESL learners and teachers. Display IPA using a high-quality phonetic font and ensure copied output retains all IPA symbols correctly across Windows, Android, iOS, and macOS devices.
 
-This project was built with [Lovable](https://lovable.dev).
+**Live app**: https://ipatranscribe.vercel.app
 
-**Live app**: https://ipatranscriber.lovable.app
+## Development & Deployment
 
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/920a06ac-f400-452d-810c-bf44cf2905f1).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+Maintained in GitHub (`nepp1963/ipatranscriber`) and deployed automatically via Vercel.
 
 ## Development
 
