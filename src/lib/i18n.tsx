@@ -32,6 +32,7 @@ const dictionary = {
   light: row("Light mode", "Modo claro", "Modo claro", "Modalità chiara", "Heller Modus", "Mode clair", "浅色模式", "淺色模式", "ライトモード", "라이트 모드", "लाइट मोड", "الوضع الفاتح", "Mod cerah", "Mode terang", "Chế độ sáng", "โหมดสว่าง"),
   dark: row("Dark mode", "Modo oscuro", "Modo escuro", "Modalità scura", "Dunkler Modus", "Mode sombre", "深色模式", "深色模式", "ダークモード", "다크 모드", "डार्क मोड", "الوضع الداكن", "Mod gelap", "Mode gelap", "Chế độ tối", "โหมดมืด"),
   system: row("System theme", "Tema del sistema", "Tema do sistema", "Tema di sistema", "Systemdesign", "Thème système", "跟随系统", "跟隨系統", "システム設定", "시스템 테마", "सिस्टम थीम", "مظهر النظام", "Tema sistem", "Tema sistem", "Theo hệ thống", "ธีมระบบ"),
+  footerNav: row("Footer navigation", "Navegación del pie de página", "Navegação do rodapé", "Navigazione piè di pagina", "Fußzeilen-Navigation", "Navigation du pied de page", "页脚导航", "頁尾導覽", "フッターナビゲーション", "푸터 내비게이션", "फ़ुटर नेविगेशन", "تنقل التذييل", "Navigasi pengaki", "Navigasi footer", "Điều hướng chân trang", "การนำทางส่วนท้าย"),
   footerBuilt: row("Built for English learners and teachers.", "Creado para estudiantes y docentes de inglés.", "Feito para estudantes e professores de inglês.", "Creato per studenti e insegnanti di inglese.", "Für Englischlernende und Lehrkräfte entwickelt.", "Conçu pour les apprenants et enseignants d’anglais.", "为英语学习者和教师打造。", "為英語學習者同教師而設。", "英語学習者と教師のために作られました。", "अंग्रेज़ी सीखने वालों और शिक्षकों के लिए।", "مصمم لمتعلمي الإنجليزية ومعلميها.", "Dibina untuk pelajar dan guru bahasa Inggeris.", "Dibuat untuk pelajar dan pengajar bahasa Inggris.", "Dành cho người học và giáo viên tiếng Anh.", "สร้างมาเพื่อผู้เรียนและผู้สอนภาษาอังกฤษ"),
   about: row("About", "Acerca de", "Sobre", "Informazioni", "Über uns", "À propos", "关于", "關於", "このアプリについて", "소개", "परिचय", "حول التطبيق", "Perihal", "Tentang", "Giới thiệu", "เกี่ยวกับ"),
   manual: row("User manual", "Manual de usuario", "Manual do usuário", "Manuale utente", "Benutzerhandbuch", "Manuel d’utilisation", "使用手册", "使用手冊", "ユーザーマニュアル", "사용 설명서", "उपयोगकर्ता पुस्तिका", "دليل المستخدم", "Panduan pengguna", "Panduan pengguna", "Hướng dẫn sử dụng", "คู่มือผู้ใช้"),
@@ -185,7 +186,12 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const value = useMemo<LanguageContextValue>(() => ({
     language,
     setLanguage: setLanguageState,
-    t: (key, values = {}) => dictionary[key][languageIndex[language]].replace(/\{(\w+)\}/g, (match, name: string) => String(values[name] ?? match)),
+    t: (key, values = {}) => {
+      const entry = dictionary[key] ?? dictionary.about;
+      const idx = languageIndex[language] ?? 0;
+      const template = entry[idx] ?? entry[0] ?? String(key);
+      return template.replace(/\{(\w+)\}/g, (match, name: string) => String(values[name] ?? match));
+    },
   }), [language]);
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
