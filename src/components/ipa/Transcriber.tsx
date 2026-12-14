@@ -52,7 +52,7 @@ export function Transcriber() {
   const settled = useDebounced(debounced, 1500);
   useEffect(() => {
     if (!ready || !settled.trim()) return;
-    setHistory((h) => (h[0]?.text === settled && h[0]?.accent === a ? h : addToHistory(h, { id: crypto.randomUUID(), text: settled, accent: a, at: Date.now() })));
+    setHistory((h)=>{const a0=Array.isArray(h)?h:[];return a0[0]?.text===settled&&a0[0]?.accent===a?a0:addToHistory(a0,{id:crypto.randomUUID(),text:settled,accent:a,at:Date.now()});});
     if (settings.autoCopy && ipaText) copyText(ipaText);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [settled, a, ready]);

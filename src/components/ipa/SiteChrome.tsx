@@ -65,8 +65,8 @@ export function Footer() {
       </div>
       <p className="border-t py-4 text-center text-sm text-muted-foreground">
         IPA Transcriber by{" "}
-        <a href="https://web.facebook.com/neppnft/" target="_blank" rel="noreferrer" className="font-medium text-foreground underline underline-offset-4 hover:text-primary">
-          nepp1963
+        <a href="https://velocityvibesystems.vercel.app" target="_blank" rel="noreferrer" className="font-medium text-foreground underline underline-offset-4 hover:text-primary">
+          VelocityVibe Systems
         </a>
       </p>
     </footer>

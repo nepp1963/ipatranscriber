@@ -8,8 +8,14 @@ export function usePersisted<T>(key: string, initial: T) {
   useEffect(() => {
     try {
       const raw = localStorage.getItem(key);
-      if (raw) setValue({ ...(initial as object), ...JSON.parse(raw) } as T);
-      if (raw && Array.isArray(initial)) setValue(JSON.parse(raw));
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(initial)) {
+          if (Array.isArray(parsed)) setValue(parsed as T);
+        } else if (parsed && typeof parsed === "object") {
+          setValue({ ...(initial as object), ...parsed } as T);
+        }
+      }
     } catch {
       /* ignore */
     }
